@@ -95,10 +95,13 @@
     g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
   });
 
+  /* ---- current year ---- */
+  [].forEach.call(document.querySelectorAll('[data-year]'),function(e){e.textContent=new Date().getFullYear();});
+
   /* ---- sticky mobile CTA ---- */
   if(!document.body.classList.contains('theme-light')){
     var sb=document.createElement('div'); sb.className='sticky-cta';
-    sb.innerHTML='<a href="https://calendly.com/hello-theandylab/30min" target="_blank" rel="noopener"><span data-lang="es">Reserva tu llamada · 20 min</span><span data-lang="en">Book your 20-min call</span></a>';
+    sb.innerHTML='<a href="https://calendly.com/hello-theandylab/30min" target="_blank" rel="noopener"><span data-lang="es">Agenda tu llamada · 20 min</span><span data-lang="en">Book your 20-min call</span></a>';
     document.body.appendChild(sb); document.body.classList.add('has-sticky');
     var hero=document.querySelector('.hero');
     var st=function(){var th=hero?hero.offsetTop+hero.offsetHeight-120:window.innerHeight*0.7;sb.classList.toggle('show',window.scrollY>th);};
@@ -123,13 +126,11 @@
 
   /* ---- localised page title / description / aria ---- */
   var META={
-   'index.html':['The Andy Lab','The Andy Lab — More muscle. Less guilt. Strength training and nutrition made for you, with criteria, not motivation.'],
-   'newsletter.html':['The Brain — Newsletter — The Andy Lab','My brain, in your inbox. Muscle, food, and why your brain refuses to cooperate. Every week.'],
-   'andy.html':['Andy — The Andy Lab','A small club for women who want to get stronger and are curious about understanding their own bodies. 1:1 coaching with Andy.'],
-   'proteina.html':['Protein — The Andy Lab','How much protein you need, where to get it, and how not to give up halfway.'],
-   'suplementos.html':['Supplements — The Andy Lab','The short list for building muscle and losing fat. The ones that work, the ones that don’t, and why.'],
-   'viaje.html':['Training and eating when you travel — The Andy Lab','The guide I use myself when I travel. No gym, no guilt, no pretending to be an elite athlete in a hotel.'],
-   'proteina-leadmagnet.html':['Protein Guide — The Andy Lab','Your exact protein number. My real sources. And why your brain says no on day three.']
+   'index.html':["The Andy Lab — Personalized Strength & Nutrition Coaching","Personalized strength training and nutrition for women with physical ambitions and a life beyond the gym. Coaching with Andy. More muscle. Less guilt."],
+   'andy.html':["Meet Andy — Founder of The Andy Lab","Global public health professional, strength enthusiast and founder of The Andy Lab. Meet Andy and discover her approach to strength, nutrition and life."],
+   'lab.html':["The Lab — Personalized Strength Coaching","Discover how Andy combines personalized strength programming, training data and human oversight to help women get stronger. Minimum Effective Consistency in practice."],
+   'newsletter.html':["The Brain — A Newsletter by Andy","A weekly newsletter about strength, food, human behavior and an appetite for life. Science, curiosity and strong opinions from the founder of The Andy Lab."],
+   'faq.html':["Frequently Asked Questions — The Andy Lab","Everything you need to know about training with Andy, coaching plans, nutrition support, program reviews, payments and how to get started."],
   };
   var pg=(location.pathname.split('/').pop()||'index.html'),M=META[pg],T0=document.title;
   var dm=document.querySelector('meta[name="description"]'),D0=dm&&dm.content;
